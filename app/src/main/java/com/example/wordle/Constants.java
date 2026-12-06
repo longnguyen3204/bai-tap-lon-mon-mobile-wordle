@@ -9,9 +9,8 @@ public final class Constants {
     public static final int WORD_LENGTH = 5;
     public static final int MAX_GUESSES = 6;
 
-    // Từ điển trong assets/
+    // Từ điển đáp án trong assets/
     public static final String ANSWERS_FILE = "answers.txt";
-    public static final String ALLOWED_FILE = "allowed.txt";
 
     // SharedPreferences (Người 4 dùng trong StatsStore)
     public static final String PREFS_NAME = "wordle_stats";
