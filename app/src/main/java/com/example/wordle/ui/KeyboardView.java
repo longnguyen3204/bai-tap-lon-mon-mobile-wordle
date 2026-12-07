@@ -4,8 +4,6 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
 
-import com.example.wordle.game.LetterState;
-
 /** Bàn phím ảo QWERTY + ENTER + DEL (Người 3). */
 public class KeyboardView extends LinearLayout {
 
@@ -29,15 +27,5 @@ public class KeyboardView extends LinearLayout {
 
     public void setListener(Listener listener) {
         this.listener = listener;
-    }
-
-    /** Tô màu một phím. Chỉ được đổi sang trạng thái tốt hơn trạng thái hiện tại. */
-    public void setKeyState(char letter, LetterState state) {
-        // TODO Người 3
-    }
-
-    /** Đưa mọi phím về màu mặc định cho ván mới. */
-    public void reset() {
-        // TODO Người 3
     }
 }

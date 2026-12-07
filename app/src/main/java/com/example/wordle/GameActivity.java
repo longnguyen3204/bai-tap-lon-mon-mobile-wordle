@@ -13,7 +13,6 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.wordle.data.StatsStore;
 import com.example.wordle.game.GuessResult;
-import com.example.wordle.game.LetterState;
 import com.example.wordle.game.WordRepository;
 import com.example.wordle.game.WordleGame;
 import com.example.wordle.ui.BoardView;
@@ -29,7 +28,6 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     private StatsStore stats;
     private WordleGame game;
     private BoardView board;
-    private KeyboardView keyboard;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +41,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         });
 
         board = findViewById(R.id.board);
-        keyboard = findViewById(R.id.keyboard);
+        KeyboardView keyboard = findViewById(R.id.keyboard);
         keyboard.setListener(this);
         repo = new WordRepository(this);
         stats = new StatsStore(this);
@@ -54,8 +52,6 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     private void startNewGame() {
         game = new WordleGame(repo.randomAnswer());
         board.reset();
-        keyboard.reset();
-        Log.d(TAG, "Ván mới, đáp án: " + game.getAnswer());
     }
 
     @Override
@@ -89,12 +85,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         int row = game.getGuessCount();
         GuessResult result = game.submitGuess();
         board.showResult(row, result);
-        String guess = result.getGuess();
-        LetterState[] states = result.getStates();
-        for (int i = 0; i < guess.length(); i++) {
-            keyboard.setKeyState(guess.charAt(i), states[i]); // KeyboardView tự giữ màu chỉ tốt lên
-        }
-        Log.d(TAG, "Lượt " + (row + 1) + ": " + guess + (result.isWin() ? " — đúng" : " — sai"));
+        Log.d(TAG, "Lượt " + (row + 1) + ": " + result.getGuess() + (result.isWin() ? " — đúng" : " — sai"));
 
         if (game.isOver()) {
             boolean won = game.isWon();
