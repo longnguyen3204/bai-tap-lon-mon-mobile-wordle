@@ -4,7 +4,7 @@ import android.content.Context;
 import android.util.AttributeSet;
 import android.widget.LinearLayout;
 
-import com.example.wordle.game.GuessResult;
+import com.example.wordle.game.LetterState;
 
 /** Lưới 6×5 (Người 3). */
 public class BoardView extends LinearLayout {
@@ -22,8 +22,8 @@ public class BoardView extends LinearLayout {
         // TODO Người 3
     }
 
-    /** Tô màu cả hàng theo kết quả chấm. */
-    public void showResult(int row, GuessResult result) {
+    /** Tô màu cả hàng: states[i] là màu của ô cột i. */
+    public void showResult(int row, LetterState[] states) {
         // TODO Người 3
     }
 

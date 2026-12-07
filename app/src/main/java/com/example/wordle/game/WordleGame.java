@@ -54,7 +54,7 @@ public class WordleGame {
     }
 
     /** Nộp lượt đang nhập. Chỉ gọi khi isInputComplete() và từ đã được kiểm tra hợp lệ. */
-    public GuessResult submitGuess() {
+    public LetterState[] submitGuess() {
         if (over) {
             throw new IllegalStateException("Ván chơi đã kết thúc!");
         }
@@ -66,11 +66,9 @@ public class WordleGame {
 
         LetterState[] states = Scorer.score(guess, answer);
 
-        GuessResult result = new GuessResult(guess, states);
-
         guessCount++;
 
-        if (result.isWin()) {
+        if (guess.equals(answer)) {
             won = true;
             over = true;
         }
@@ -81,7 +79,7 @@ public class WordleGame {
 
         currentInput.setLength(0);
 
-        return result;
+        return states;
     }
 
 

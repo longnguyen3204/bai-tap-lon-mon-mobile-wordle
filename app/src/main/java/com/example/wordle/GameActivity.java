@@ -12,7 +12,6 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.wordle.data.StatsStore;
-import com.example.wordle.game.GuessResult;
 import com.example.wordle.game.WordRepository;
 import com.example.wordle.game.WordleGame;
 import com.example.wordle.ui.BoardView;
@@ -83,9 +82,9 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         }
 
         int row = game.getGuessCount();
-        GuessResult result = game.submitGuess();
-        board.showResult(row, result);
-        Log.d(TAG, "Lượt " + (row + 1) + ": " + result.getGuess() + (result.isWin() ? " — đúng" : " — sai"));
+        String guess = game.getCurrentInput();
+        board.showResult(row, game.submitGuess());
+        Log.d(TAG, "Lượt " + (row + 1) + ": " + guess + (game.isWon() ? " — đúng" : " — sai"));
 
         if (game.isOver()) {
             boolean won = game.isWon();
