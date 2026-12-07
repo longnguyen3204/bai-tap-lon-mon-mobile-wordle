@@ -20,9 +20,6 @@ import com.example.wordle.ui.BoardView;
 import com.example.wordle.ui.KeyboardView;
 import com.example.wordle.ui.ResultDialog;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /** Màn hình chơi — nối KeyboardView → WordleGame → BoardView (Người 1). */
 public class GameActivity extends AppCompatActivity implements KeyboardView.Listener {
 
@@ -55,7 +52,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     }
 
     private void startNewGame() {
-        game = new FakeWordleGame(repo.randomAnswer()); // N4: đổi thành new WordleGame(...)
+        game = new WordleGame(repo.randomAnswer());
         board.reset();
         keyboard.reset();
         Log.d(TAG, "Ván mới, đáp án: " + game.getAnswer());
@@ -123,66 +120,5 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
             return true;
         }
         return super.onKeyDown(keyCode, event);
-    }
-
-    /**
-     * shortcut: bộ não giả để chạy thử luồng khi WordleGame thật chưa có; chấm thô (trúng cả từ
-     * hoặc cả hàng xám). Ngày 4 xoá class này, dùng WordleGame của Người 2.
-     */
-    private static class FakeWordleGame extends WordleGame {
-
-        private final StringBuilder input = new StringBuilder();
-        private final List<GuessResult> guesses = new ArrayList<>();
-
-        FakeWordleGame(String answer) {
-            super(answer);
-        }
-
-        @Override
-        public void addLetter(char letter) {
-            if (!isOver() && input.length() < Constants.WORD_LENGTH) input.append(letter);
-        }
-
-        @Override
-        public void deleteLetter() {
-            if (input.length() > 0) input.deleteCharAt(input.length() - 1);
-        }
-
-        @Override
-        public String getCurrentInput() {
-            return input.toString();
-        }
-
-        @Override
-        public int getGuessCount() {
-            return guesses.size();
-        }
-
-        @Override
-        public boolean isInputComplete() {
-            return input.length() == Constants.WORD_LENGTH;
-        }
-
-        @Override
-        public GuessResult submitGuess() {
-            String guess = input.toString();
-            LetterState state = guess.equals(getAnswer()) ? LetterState.CORRECT : LetterState.ABSENT;
-            LetterState[] states = new LetterState[guess.length()];
-            java.util.Arrays.fill(states, state);
-            GuessResult result = new GuessResult(guess, states);
-            guesses.add(result);
-            input.setLength(0);
-            return result;
-        }
-
-        @Override
-        public boolean isWon() {
-            return !guesses.isEmpty() && guesses.get(guesses.size() - 1).isWin();
-        }
-
-        @Override
-        public boolean isOver() {
-            return isWon() || guesses.size() >= Constants.MAX_GUESSES;
-        }
     }
 }
