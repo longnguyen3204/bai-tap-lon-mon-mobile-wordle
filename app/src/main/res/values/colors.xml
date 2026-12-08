@@ -2,4 +2,15 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+<!--    Màu trạng thái của game-->
+    <color name="correct">#238B70</color>
+    <color name="present">#C99738</color>
+    <color name="absent">#435460</color>
+    <color name="empty">#D3D6DA</color>
+
+<!--    Màu giao diện-->
+    <color name="background">#FFFFFF</color>
+    <color name="board_border">#D3D6DA</color>
+    <color name="text_primary">#212121</color>
 </resources>
