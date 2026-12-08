@@ -1,4 +1,54 @@
 <resources>
     <string name="app_name">Wordle</string>
     <string name="not_enough_letters">Chưa đủ 5 chữ</string>
+    
+<!--    Màn hình chính MainActivity-->
+    <string name="game_title">WORDLE</string>
+    <string name="game_description">Game đoán từ</string>
+    <string name="new_game">Chơi mới</string>
+    <string name="guide">Hướng dẫn</string>
+    <string name="statistics">Thống kê</string>
+
+<!--    Hướng dẫn chơi-->
+    <string name="guide_title">Hướng dẫn chơi</string>
+    <string name="guide_message">
+        Bạn có 6 lượt để đoán một từ tiếng Anh gồm 5 chữ cái.\n\n
+        Nhập đủ 5 chữ cái và nhấn ENTER để kiểm tra. \n\n
+        Màu xanh lá: Đúng chữ và đúng vị trí. \n\n
+        Màu vàng: Đúng chữ nhưng sai vị trí. \n\n
+        Màu xám: Chữ không có trong đáp án. \n\n
+        Nhấn DEL để xóa chữ vừa nhập.
+    </string>
+    <string name="close">Đóng</string>
+
+<!--    Bàn phím -->
+    <string name="key_enter">ENTER</string>
+    <string name="key_delete">DEL</string>
+
+    <string name="key_a">A</string>
+    <string name="key_b">B</string>
+    <string name="key_c">C</string>
+    <string name="key_d">D</string>
+    <string name="key_e">E</string>
+    <string name="key_f">F</string>
+    <string name="key_g">G</string>
+    <string name="key_h">H</string>
+    <string name="key_i">I</string>
+    <string name="key_j">J</string>
+    <string name="key_k">K</string>
+    <string name="key_l">L</string>
+    <string name="key_m">M</string>
+    <string name="key_n">N</string>
+    <string name="key_o">O</string>
+    <string name="key_p">P</string>
+    <string name="key_q">Q</string>
+    <string name="key_r">R</string>
+    <string name="key_s">S</string>
+    <string name="key_t">T</string>
+    <string name="key_u">U</string>
+    <string name="key_v">V</string>
+    <string name="key_w">W</string>
+    <string name="key_x">X</string>
+    <string name="key_y">Y</string>
+    <string name="key_z">Z</string>
 </resources>
