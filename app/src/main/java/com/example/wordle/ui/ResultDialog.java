@@ -73,7 +73,11 @@ public final class ResultDialog {
                 .setCancelable(false)
                 .create();
 
-        btnClose.setOnClickListener(v -> dialog.dismiss());
+        btnClose.setOnClickListener(v -> {
+            dialog.dismiss();
+            // Ván đã kết thúc, ở lại màn game thì kẹt: đóng luôn để về Main Menu
+            if (context instanceof Activity) ((Activity) context).finish();
+        });
         btnPlayAgain.setOnClickListener(v -> {
             dialog.dismiss();
             if (onPlayAgain != null) {
