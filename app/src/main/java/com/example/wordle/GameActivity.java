@@ -94,21 +94,27 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         }
     }
 
-    /** Bàn phím máy tính / bàn phím thật cũng gõ được (dùng để thử trên emulator). */
+    /**
+     * Bàn phím máy tính / bàn phím thật cũng gõ được. Bắt ở dispatchKeyEvent (trước khi tới view đang
+     * focus) vì nếu không, phím Enter sẽ "bấm" nút bàn phím ảo đang focus thay vì nộp lượt.
+     */
     @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (keyCode >= KeyEvent.KEYCODE_A && keyCode <= KeyEvent.KEYCODE_Z) {
-            onLetter((char) ('A' + keyCode - KeyEvent.KEYCODE_A));
-            return true;
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            int keyCode = event.getKeyCode();
+            if (keyCode >= KeyEvent.KEYCODE_A && keyCode <= KeyEvent.KEYCODE_Z) {
+                onLetter((char) ('A' + keyCode - KeyEvent.KEYCODE_A));
+                return true;
+            }
+            if (keyCode == KeyEvent.KEYCODE_ENTER) {
+                onEnter();
+                return true;
+            }
+            if (keyCode == KeyEvent.KEYCODE_DEL) {
+                onDelete();
+                return true;
+            }
         }
-        if (keyCode == KeyEvent.KEYCODE_ENTER) {
-            onEnter();
-            return true;
-        }
-        if (keyCode == KeyEvent.KEYCODE_DEL) {
-            onDelete();
-            return true;
-        }
-        return super.onKeyDown(keyCode, event);
+        return super.dispatchKeyEvent(event);
     }
 }
