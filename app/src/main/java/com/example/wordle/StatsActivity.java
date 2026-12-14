@@ -44,7 +44,8 @@ public class StatsActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        statsStore = new StatsStore(this);
+        // TODO Người 4: cho chọn 1 trong 4 chế độ rồi tạo lại statsStore và renderStats()
+        statsStore = new StatsStore(this, StatsStore.modeKey(Constants.MODE_WORDLE, false));
         tvPlayed = findViewById(R.id.tvStatPlayed);
         tvWinRate = findViewById(R.id.tvStatWinRate);
         tvCurrentStreak = findViewById(R.id.tvStatCurrentStreak);

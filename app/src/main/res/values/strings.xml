@@ -8,6 +8,10 @@
     <string name="new_game">Chơi mới</string>
     <string name="guide">Hướng dẫn</string>
     <string name="statistics">Thống kê</string>
+    <string name="mode_wordle">Wordle</string>
+    <string name="mode_unscramble">Unscramble</string>
+    <string name="timed_mode">Giới hạn thời gian</string>
+    <string name="shuffle">Xáo trộn</string>
 
 <!--    Hướng dẫn chơi-->
     <string name="guide_title">Hướng dẫn chơi</string>

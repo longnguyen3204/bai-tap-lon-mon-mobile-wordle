@@ -27,6 +27,8 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     private StatsStore stats;
     private WordleGame game;
     private BoardView board;
+    private boolean timed;
+    private String modeKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +45,10 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         KeyboardView keyboard = findViewById(R.id.keyboard);
         keyboard.setListener(this);
         repo = new WordRepository(this);
-        stats = new StatsStore(this);
+        timed = getIntent().getBooleanExtra(Constants.EXTRA_TIMED, false);
+        modeKey = StatsStore.modeKey(Constants.MODE_WORDLE, timed);
+        stats = new StatsStore(this, modeKey);
+        // TODO Người 1: nếu timed thì hiện R.id.timer và start(WORDLE_TIME_LIMIT); hết giờ = thua
 
         startNewGame();
     }
@@ -90,7 +95,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
             boolean won = game.isWon();
             if (won) stats.recordWin(); else stats.recordLoss();
             Log.d(TAG, (won ? "Thắng" : "Thua") + ", đáp án: " + game.getAnswer());
-            ResultDialog.show(this, won, game.getAnswer(), this::startNewGame);
+            ResultDialog.show(this, modeKey, won, false, game.getAnswer(), this::startNewGame);
         }
     }
 

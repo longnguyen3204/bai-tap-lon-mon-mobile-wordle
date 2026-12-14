@@ -47,4 +47,12 @@ public class WordRepository {
     public String randomAnswer() {
         return answers.get(random.nextInt(answers.size()));
     }
+
+    /**
+     * Đáp án cho Unscramble: chỉ chọn từ mà các chữ của nó không ghép được từ nào khác trong danh sách
+     * (ví dụ bỏ LEMON/MELON), nếu không người chơi xếp đúng từ kia vẫn bị tính sai.
+     */
+    public String randomUnscrambleAnswer() {
+        return randomAnswer(); // TODO Người 2: loại các từ có từ đảo chữ trong danh sách
+    }
 }

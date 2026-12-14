@@ -14,4 +14,13 @@ public final class Constants {
     public static final String KEY_WINS = "wins";
     public static final String KEY_CURRENT_STREAK = "current_streak";
     public static final String KEY_MAX_STREAK = "max_streak";
+
+    // Chế độ chơi: MainActivity gửi EXTRA_TIMED sang GameActivity / UnscrambleActivity
+    public static final String EXTRA_TIMED = "extra_timed";
+    public static final int WORDLE_TIME_LIMIT = 180;       // giây
+    public static final int UNSCRAMBLE_TIME_LIMIT = 60;    // giây
+
+    // Tên chế độ, dùng ghép khoá thống kê qua StatsStore.modeKey()
+    public static final String MODE_WORDLE = "wordle";
+    public static final String MODE_UNSCRAMBLE = "unscramble";
 }

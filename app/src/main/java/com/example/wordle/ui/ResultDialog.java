@@ -28,8 +28,12 @@ public final class ResultDialog {
 
     private ResultDialog() {}
 
-    /** Hiện kết quả; khi thua phải hiện answer. Bấm Chơi lại thì gọi onPlayAgain. */
-    public static void show(Context context, boolean won, String answer, Runnable onPlayAgain) {
+    /**
+     * Hiện kết quả; khi thua phải hiện answer. Bấm Chơi lại thì gọi onPlayAgain.
+     * modeKey: khoá thống kê của chế độ vừa chơi (StatsStore.modeKey). timeUp: thua vì hết giờ.
+     */
+    public static void show(Context context, String modeKey, boolean won, boolean timeUp,
+                            String answer, Runnable onPlayAgain) {
         if (context == null) return;
         if (context instanceof Activity && ((Activity) context).isFinishing()) return;
 
@@ -53,7 +57,7 @@ public final class ResultDialog {
             tvSubtitle.setText("Tuyệt vời, bạn đã đoán đúng từ.");
             cardAnswer.setBackgroundTintList(ColorStateList.valueOf(COLOR_WIN));
         } else {
-            tvTitle.setText("Hết lượt!");
+            tvTitle.setText(timeUp ? "Hết giờ!" : "Hết lượt!");
             tvSubtitle.setText("Rất tiếc, hãy thử lại ở ván mới nhé.");
             cardAnswer.setBackgroundTintList(ColorStateList.valueOf(COLOR_LOSS));
         }
@@ -62,7 +66,7 @@ public final class ResultDialog {
         tvAnswer.setText(displayAnswer);
         tvAnswer.setTextColor(Color.WHITE);
 
-        Stats stats = new StatsStore(context).load();
+        Stats stats = new StatsStore(context, modeKey).load();
         tvPlayed.setText(String.valueOf(stats.played));
         tvWinRate.setText(stats.winRate() + "%");
         tvStreak.setText(String.valueOf(stats.currentStreak));
