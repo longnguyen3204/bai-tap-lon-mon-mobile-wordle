@@ -3,6 +3,7 @@ package com.example.wordle;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.KeyEvent;
+import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -17,6 +18,7 @@ import com.example.wordle.game.WordleGame;
 import com.example.wordle.ui.BoardView;
 import com.example.wordle.ui.KeyboardView;
 import com.example.wordle.ui.ResultDialog;
+import com.example.wordle.ui.TimerView;
 
 /** Màn hình chơi — nối KeyboardView → WordleGame → BoardView (Người 1). */
 public class GameActivity extends AppCompatActivity implements KeyboardView.Listener {
@@ -27,7 +29,9 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     private StatsStore stats;
     private WordleGame game;
     private BoardView board;
+    private TimerView timer;
     private boolean timed;
+    private boolean timeUp;
     private String modeKey;
 
     @Override
@@ -48,7 +52,8 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         timed = getIntent().getBooleanExtra(Constants.EXTRA_TIMED, false);
         modeKey = StatsStore.modeKey(Constants.MODE_WORDLE, timed);
         stats = new StatsStore(this, modeKey);
-        // TODO Người 1: nếu timed thì hiện R.id.timer và start(WORDLE_TIME_LIMIT); hết giờ = thua
+        timer = findViewById(R.id.timer);
+        if (timed) timer.setVisibility(View.VISIBLE);
 
         startNewGame();
     }
@@ -56,10 +61,37 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     private void startNewGame() {
         game = new WordleGame(repo.randomAnswer());
         board.reset();
+        timeUp = false;
+        if (timed) timer.start(Constants.WORDLE_TIME_LIMIT, this::onTimeUp);
+    }
+
+    /** Ván đã xong (thắng, hết lượt hoặc hết giờ) thì bỏ qua mọi phím bấm. */
+    private boolean finished() {
+        return game.isOver() || timeUp;
+    }
+
+    private void onTimeUp() {
+        if (game.isOver()) return;
+        timeUp = true;
+        endGame(false);
+    }
+
+    private void endGame(boolean won) {
+        timer.stop();
+        if (won) stats.recordWin(); else stats.recordLoss();
+        Log.d(TAG, (won ? "Thắng" : timeUp ? "Hết giờ" : "Thua") + ", đáp án: " + game.getAnswer());
+        ResultDialog.show(this, modeKey, won, timeUp, game.getAnswer(), this::startNewGame);
+    }
+
+    @Override
+    protected void onDestroy() {
+        timer.stop();
+        super.onDestroy();
     }
 
     @Override
     public void onLetter(char letter) {
+        if (finished()) return;
         int before = game.getCurrentInput().length();
         game.addLetter(letter);
         if (game.getCurrentInput().length() > before) {
@@ -70,6 +102,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
 
     @Override
     public void onDelete() {
+        if (finished()) return;
         int before = game.getCurrentInput().length();
         game.deleteLetter();
         if (game.getCurrentInput().length() < before) {
@@ -80,7 +113,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
 
     @Override
     public void onEnter() {
-        if (game.isOver()) return;
+        if (finished()) return;
         if (!game.isInputComplete()) {
             Toast.makeText(this, R.string.not_enough_letters, Toast.LENGTH_SHORT).show();
             return;
@@ -91,12 +124,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         board.showResult(row, game.submitGuess());
         Log.d(TAG, "Lượt " + (row + 1) + ": " + guess + (game.isWon() ? " — đúng" : " — sai"));
 
-        if (game.isOver()) {
-            boolean won = game.isWon();
-            if (won) stats.recordWin(); else stats.recordLoss();
-            Log.d(TAG, (won ? "Thắng" : "Thua") + ", đáp án: " + game.getAnswer());
-            ResultDialog.show(this, modeKey, won, false, game.getAnswer(), this::startNewGame);
-        }
+        if (game.isOver()) endGame(game.isWon());
     }
 
     /**

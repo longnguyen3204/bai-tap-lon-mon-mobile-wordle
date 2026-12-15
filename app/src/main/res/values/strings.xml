@@ -12,6 +12,8 @@
     <string name="mode_unscramble">Unscramble</string>
     <string name="timed_mode">Giới hạn thời gian</string>
     <string name="shuffle">Xáo trộn</string>
+    <string name="tries_left">Còn %d lượt</string>
+    <string name="wrong_answer">Chưa đúng, thử lại nhé</string>
 
 <!--    Hướng dẫn chơi-->
     <string name="guide_title">Hướng dẫn chơi</string>

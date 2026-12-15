@@ -1,6 +1,9 @@
 package com.example.wordle;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -11,6 +14,12 @@ import androidx.core.view.WindowInsetsCompat;
 import com.example.wordle.data.StatsStore;
 import com.example.wordle.game.UnscrambleGame;
 import com.example.wordle.game.WordRepository;
+import com.example.wordle.ui.LetterTilesView;
+import com.example.wordle.ui.ResultDialog;
+import com.example.wordle.ui.TimerView;
+
+import java.util.Arrays;
+import java.util.Random;
 
 /**
  * Màn hình Unscramble — nối LetterTilesView (khay + hàng trả lời) với UnscrambleGame (Người 1).
@@ -19,10 +28,16 @@ import com.example.wordle.game.WordRepository;
  */
 public class UnscrambleActivity extends AppCompatActivity {
 
+    private final Random random = new Random();
     private WordRepository repo;
     private StatsStore stats;
     private UnscrambleGame game;
+    private LetterTilesView slots;
+    private LetterTilesView bank;
+    private TextView tvTries;
+    private TimerView timer;
     private boolean timed;
+    private boolean timeUp;
     private String modeKey;
 
     @Override
@@ -40,13 +55,94 @@ public class UnscrambleActivity extends AppCompatActivity {
         timed = getIntent().getBooleanExtra(Constants.EXTRA_TIMED, false);
         modeKey = StatsStore.modeKey(Constants.MODE_UNSCRAMBLE, timed);
         stats = new StatsStore(this, modeKey);
-        // TODO Người 1: gắn listener cho R.id.bank, R.id.btnDelete, R.id.btnShuffle, R.id.btnSubmit;
-        //  nếu timed thì hiện R.id.timer và start(UNSCRAMBLE_TIME_LIMIT)
+
+        slots = findViewById(R.id.slots);
+        bank = findViewById(R.id.bank);
+        tvTries = findViewById(R.id.tvTries);
+        timer = findViewById(R.id.timer);
+        if (timed) timer.setVisibility(View.VISIBLE);
+
+        bank.setListener(this::onTileClick);
+        findViewById(R.id.btnDelete).setOnClickListener(v -> onDelete());
+        findViewById(R.id.btnShuffle).setOnClickListener(v -> onShuffle());
+        findViewById(R.id.btnSubmit).setOnClickListener(v -> onSubmit());
+
         startNewGame();
     }
 
     private void startNewGame() {
-        game = new UnscrambleGame(repo.randomUnscrambleAnswer(), new java.util.Random());
-        // TODO Người 1: vẽ lại khay, hàng trả lời, số lượt còn lại; khởi động lại đồng hồ nếu timed
+        game = new UnscrambleGame(repo.randomUnscrambleAnswer(), random);
+        timeUp = false;
+        render();
+        if (timed) timer.start(Constants.UNSCRAMBLE_TIME_LIMIT, this::onTimeUp);
+    }
+
+    /** Vẽ lại khay, hàng trả lời và số lượt còn lại từ trạng thái của game. */
+    private void render() {
+        char[] tiles = game.getTiles();
+        bank.setLetters(tiles);
+        for (int i = 0; i < tiles.length; i++) {
+            bank.setTileEnabled(i, !game.isTileUsed(i));
+        }
+
+        char[] row = new char[tiles.length];
+        Arrays.fill(row, ' ');
+        String input = game.getCurrentInput();
+        input.getChars(0, input.length(), row, 0);
+        slots.setLetters(row);
+
+        tvTries.setText(getString(R.string.tries_left, Constants.UNSCRAMBLE_MAX_TRIES - game.getGuessCount()));
+    }
+
+    /** Ván đã xong (thắng, hết lượt hoặc hết giờ) thì bỏ qua mọi thao tác. */
+    private boolean finished() {
+        return game.isOver() || timeUp;
+    }
+
+    private void onTileClick(int index) {
+        if (!finished() && game.placeTile(index)) render();
+    }
+
+    private void onDelete() {
+        if (!finished() && game.removeLast() >= 0) render();
+    }
+
+    private void onShuffle() {
+        if (finished()) return;
+        game.shuffle();
+        render();
+    }
+
+    private void onSubmit() {
+        if (finished()) return;
+        if (!game.isInputComplete()) {
+            Toast.makeText(this, R.string.not_enough_letters, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        boolean correct = game.submit();
+        render();
+        if (game.isOver()) {
+            endGame(game.isWon());
+        } else if (!correct) {
+            Toast.makeText(this, R.string.wrong_answer, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void onTimeUp() {
+        if (game.isOver()) return;
+        timeUp = true;
+        endGame(false);
+    }
+
+    private void endGame(boolean won) {
+        timer.stop();
+        if (won) stats.recordWin(); else stats.recordLoss();
+        ResultDialog.show(this, modeKey, won, timeUp, game.getAnswer(), this::startNewGame);
+    }
+
+    @Override
+    protected void onDestroy() {
+        timer.stop();
+        super.onDestroy();
     }
 }

@@ -19,6 +19,7 @@ public final class Constants {
     public static final String EXTRA_TIMED = "extra_timed";
     public static final int WORDLE_TIME_LIMIT = 180;       // giây
     public static final int UNSCRAMBLE_TIME_LIMIT = 60;    // giây
+    public static final int UNSCRAMBLE_MAX_TRIES = 6;
 
     // Tên chế độ, dùng ghép khoá thống kê qua StatsStore.modeKey()
     public static final String MODE_WORDLE = "wordle";
