@@ -42,14 +42,10 @@
         android:background="@color/board_border" />
 
 
-    <TextView
-        android:id="@+id/tvTries"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        tools:text="Còn 6 lượt" />
 <!--Số lượt còn lại-->
 
     <TextView
+        android:id="@+id/tvTries"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
