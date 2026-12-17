@@ -11,6 +11,16 @@
     <string name="mode_wordle">Wordle</string>
     <string name="mode_unscramble">Unscramble</string>
     <string name="timed_mode">Giới hạn thời gian</string>
+
+
+
+<!--    Màn hình Unscramble     -->
+    <string name="unscramble_title">UNSCRAMBLE</string>
+    <string name="unscramble_description">Sắp xếp các chữ cái thành từ đúng</string>
+    <string name="answer_row">Hàng trả lời</string>
+    <string name="letter_tray">Các chữ cái</string>
+    <string name="delete_letter">Xóa</string>
+    <string name="check_answer">Kiểm tra</string>
     <string name="shuffle">Xáo trộn</string>
     <string name="tries_left">Còn %d lượt</string>
     <string name="wrong_answer">Chưa đúng, thử lại nhé</string>
@@ -23,7 +33,20 @@
         Màu xanh lá: Đúng chữ và đúng vị trí. \n\n
         Màu vàng: Đúng chữ nhưng sai vị trí. \n\n
         Màu xám: Chữ không có trong đáp án. \n\n
-        Nhấn DEL để xóa chữ vừa nhập.
+        Nhấn DEL để xóa chữ vừa nhập. \n\n
+
+        UNSCRAMBLE\n\n
+        Sắp xếp 5 chữ cái đã bị xáo trộn thành từ đúng.\n
+        Nhấn vào từng ô chữ để tạo câu trả lời.\n
+        Nhấn Xóa để trả chữ cuối cùng về khay.\n
+        Nhấn Xáo trộn để thay đổi thứ tự các chữ còn lại.\n
+        Nhấn Kiểm tra khi đã chọn đủ 5 chữ cái.\n
+        Bạn có tối đa 6 lượt kiểm tra.\n\n
+
+        GIỚI HẠN THỜI GIAN\n\n
+        Wordle: 3 phút.\n
+        Unscramble: 1 phút.\n
+        Nếu hết thời gian mà chưa tìm được đáp án, bạn sẽ thua.
     </string>
     <string name="close">Đóng</string>
 

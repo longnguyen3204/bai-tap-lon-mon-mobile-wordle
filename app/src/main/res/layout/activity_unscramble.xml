@@ -8,58 +8,135 @@
     android:gravity="center_horizontal"
     android:orientation="vertical"
     tools:context=".UnscrambleActivity">
+<!--Tiêu đề-->
 
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
+        android:text="@string/unscramble_title"
+        android:textColor="@color/text_primary"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        />
+<!--    Đồng hồ đếm ngc-->
     <com.example.wordle.ui.TimerView
         android:id="@+id/timer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:visibility="gone" />
+        android:visibility="gone"
+        android:layout_marginBottom="12dp"
+        android:layout_gravity="center_horizontal"
+        android:textColor="@color/correct"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:text="01:00"
+        tools:visibility="visible"/>
+    <!-- Phân cách -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/board_border" />
+
+
+<!--Số lượt còn lại-->
 
     <TextView
         android:id="@+id/tvTries"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        tools:text="Còn 6 lượt" />
-
-    <!-- Hàng trả lời -->
-    <com.example.wordle.ui.LetterTilesView
-        android:id="@+id/slots"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal" />
-
-    <!-- Khay chữ đã xáo -->
-    <com.example.wordle.ui.LetterTilesView
-        android:id="@+id/bank"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal" />
-
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="16dp"
+        android:textColor="@color/absent"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        tools:text="Còn 6 lượt"
+        />
+<!--    Khu vực chơi-->
     <LinearLayout
+        android:layout_weight="1"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="16dp">
 
-        <Button
-            android:id="@+id/btnDelete"
-            android:layout_width="0dp"
+        <!-- Hàng trả lời -->
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/key_delete" />
+            android:layout_marginBottom="8dp"
+            android:text="@string/answer_row"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
 
-        <Button
-            android:id="@+id/btnShuffle"
-            android:layout_width="0dp"
+        <com.example.wordle.ui.LetterTilesView
+            android:id="@+id/slots"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/shuffle" />
+            android:orientation="horizontal" />
+        <!-- Khay chữ đã xáo -->
 
-        <Button
-            android:id="@+id/btnSubmit"
-            android:layout_width="0dp"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/key_enter" />
+            android:layout_marginBottom="8dp"
+            android:text="@string/letter_tray"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"/>
+
+        <com.example.wordle.ui.LetterTilesView
+            android:id="@+id/bank"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:orientation="horizontal" />
+<!--        Các nút điều khiển-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnDelete"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/key_delete"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="@color/absent"
+                android:textColor="@color/white"
+                android:textSize="14sp"/>
+
+            <Button
+                android:id="@+id/btnShuffle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/shuffle"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp"
+                android:backgroundTint="@color/present"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"/>
+
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/key_enter"
+                android:layout_marginStart="4dp"
+                android:backgroundTint="@color/correct"
+                android:textColor="@color/white"
+                android:textSize="14sp"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 </LinearLayout>

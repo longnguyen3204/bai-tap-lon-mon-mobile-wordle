@@ -18,13 +18,19 @@
         android:textColor="@color/text_primary"
         android:textSize="28sp"
         android:textStyle="bold" />
-<!--    Đồng hồ (chỉ hiện ở chế độ có giới hạn thời gian)-->
+<!--    Đồng hồ đếm ngược-->
     <com.example.wordle.ui.TimerView
         android:id="@+id/timer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:visibility="gone" />
+        android:visibility="gone"
+        android:layout_marginBottom="12dp"
+        android:textColor="@color/correct"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:text="03:00"
+        tools:visibility="visible"/>
 <!--    Phân cách-->
     <View
         android:layout_width="match_parent"
