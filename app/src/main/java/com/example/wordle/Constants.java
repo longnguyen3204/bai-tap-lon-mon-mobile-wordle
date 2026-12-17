@@ -7,6 +7,7 @@ public final class Constants {
 
     // Từ điển đáp án trong assets/
     public static final String ANSWERS_FILE = "answers.txt";
+    public static final String UNSCRAMBLE_ANSWERS_FILE = "UnscrambleAnswers.txt";
 
     // SharedPreferences (Người 4 dùng trong StatsStore)
     public static final String PREFS_NAME = "wordle_stats";
