@@ -11,15 +11,16 @@
     android:background="@color/background"
     tools:context=".MainActivity">
 
-        <!--    Logo-->
+        <!--    Logo Wordle-->
     <LinearLayout
+        android:layout_marginTop="30dp"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center" >
         <TextView
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_margin="2dp"
             android:background="@color/correct"
@@ -30,7 +31,7 @@
             android:textStyle="bold" />
         <TextView
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_margin="2dp"
             android:background="@color/present"
@@ -41,7 +42,7 @@
             android:textStyle="bold"/>
         <TextView
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_margin="2dp"
             android:background="@color/absent"
@@ -52,7 +53,7 @@
             android:textStyle="bold"/>
         <TextView
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_margin="2dp"
             android:background="@color/correct"
@@ -63,7 +64,7 @@
             android:textStyle="bold"/>
         <TextView
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_margin="2dp"
             android:background="@color/present"
@@ -74,7 +75,7 @@
             android:textStyle="bold"/>
         <TextView
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="48dp"
             android:layout_weight="1"
             android:layout_margin="2dp"
             android:background="@color/correct"
@@ -88,25 +89,51 @@
 <!--    Mô tả về game-->
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="30dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="32dp"
-        android:gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="52dp"
         android:text="@string/game_description"
         android:textColor="@color/text_primary"
-        android:textSize="16sp"
-        tools:text="Game đoán từ"/>
-    <!--    Các nút-->
+        android:textSize="14sp"
+        />
+    <!--    Các nút chọn chế độ chơi  -->
     <Button
         android:id="@+id/btnNewGame"
         android:layout_width="match_parent"
         android:layout_height="56dp"
+        android:layout_marginTop="120dp"
         android:layout_marginBottom="8dp"
         android:backgroundTint="@color/correct"
-        android:text="@string/new_game"
+        android:text="@string/mode_wordle"
         android:textColor="@color/white"
         android:textSize="18sp" />
+
+
+    <Button
+        android:id="@+id/btnUnscramble"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginBottom="8dp"
+        android:backgroundTint="@color/present"
+        android:text="@string/mode_unscramble"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp" />
+
+
+<!--    Bật tắt giới hạn về thời gian -->
+    <androidx.appcompat.widget.SwitchCompat
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:id="@+id/switchTimed"
+        android:layout_marginBottom="12dp"
+        android:checked="false"
+        android:text="@string/timed_mode"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        />
+
     <Button
         android:id="@+id/btnGuide"
         android:layout_width="match_parent"

@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -27,20 +28,34 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        //Khai báo các nút
-
+        //Khai báo ánh xạ các nút
+        Button btnUnscramble = findViewById(R.id.btnUnscramble);
         Button btnNewGame = findViewById(R.id.btnNewGame);
         Button btnGuide = findViewById(R.id.btnGuide);
         Button btnStatistics = findViewById(R.id.btnStatistics);
+        SwitchCompat switchTimed = findViewById(R.id.switchTimed);
 
         btnNewGame.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(MainActivity.this, GameActivity.class);
+                intent.putExtra(Constants.EXTRA_TIMED, switchTimed.isChecked());
+
                 startActivity(intent);
             }
         });
 
+        btnUnscramble.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(
+                        MainActivity.this, UnscrambleActivity.class
+                );
+                intent.putExtra(Constants.EXTRA_TIMED, switchTimed.isChecked());
+
+                startActivity(intent);
+            }
+        });
         btnGuide.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
