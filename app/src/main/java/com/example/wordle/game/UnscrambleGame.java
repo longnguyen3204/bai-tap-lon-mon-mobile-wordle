@@ -38,7 +38,6 @@ public class UnscrambleGame {
         used = new boolean[WORD_LENGTH];
 
         shuffle();
-        // TODO Người 2: xáo chữ, bảo đảm thứ tự xáo khác đáp án
     }
 
     public String getAnswer() {
@@ -47,12 +46,12 @@ public class UnscrambleGame {
 
     /** Các chữ trong khay theo thứ tự đang hiển thị (luôn đủ 5 ô, kể cả ô đã dùng). */
     public char[] getTiles() {
-        return tiles.clone(); // TODO Người 2
+        return tiles.clone();
     }
 
     /** Ô thứ index trong khay đã được đặt lên hàng trả lời chưa. */
     public boolean isTileUsed(int index) {
-        return used[index]; // TODO Người 2
+        return used[index];
     }
 
     /** Đặt ô index vào chỗ trống kế tiếp. Trả false nếu ô đã dùng, hàng đã đủ chữ hoặc ván đã xong. */
@@ -68,7 +67,7 @@ public class UnscrambleGame {
         used[index] = true;
         placedTiles.add(index);
 
-        return true; // TODO Người 2
+        return true;
     }
 
     /** Trả ô đặt sau cùng về khay. Trả về index của ô đó trong khay, -1 nếu hàng đang trống. */
@@ -81,7 +80,7 @@ public class UnscrambleGame {
 
         used[index] = false;
 
-        return index; // TODO Người 2
+        return index;
     }
 
     /** Xáo lại thứ tự các ô CHƯA dùng; ô đã đặt giữ nguyên chỗ. Không tính lượt. */
@@ -125,7 +124,6 @@ public class UnscrambleGame {
                 tiles[second] = temp;
             }
         }
-        // TODO Người 2
     }
 
     /** Chuỗi đang ghép trên hàng trả lời. */
@@ -136,11 +134,11 @@ public class UnscrambleGame {
             result.append(tiles[index]);
         }
 
-        return result.toString(); // TODO Người 2
+        return result.toString();
     }
 
     public boolean isInputComplete() {
-        return placedTiles.size() == WORD_LENGTH; // TODO Người 2
+        return placedTiles.size() == WORD_LENGTH;
     }
 
     /** Nộp hàng trả lời; luôn tính 1 lượt. Sai thì mọi ô về khay. Trả true nếu đúng đáp án. */
@@ -169,19 +167,19 @@ public class UnscrambleGame {
             over = true;
         }
 
-        return false; // TODO Người 2
+        return false;
     }
 
     /** Số lượt đã nộp. */
     public int getGuessCount() {
-        return guessCount; // TODO Người 2
+        return guessCount;
     }
 
     public boolean isOver() {
-        return over; // TODO Người 2
+        return over;
     }
 
     public boolean isWon() {
-        return won; // TODO Người 2
+        return won;
     }
 }

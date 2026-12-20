@@ -39,7 +39,7 @@ public class WordRepository {
             throw new RuntimeException("Không thể đọc file answers.txt", e);
         }
 
-        if (UnscrambleAnswers.isEmpty()) {
+        if (answers.isEmpty()) {
             throw new IllegalStateException("Danh sách đáp án đang trống!");
         }
         try (
