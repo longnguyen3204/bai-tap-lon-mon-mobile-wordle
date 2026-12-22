@@ -1,7 +1,6 @@
 package com.example.wordle;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Toast;
@@ -22,8 +21,6 @@ import com.example.wordle.ui.TimerView;
 
 /** Màn hình chơi — nối KeyboardView → WordleGame → BoardView (Người 1). */
 public class GameActivity extends AppCompatActivity implements KeyboardView.Listener {
-
-    private static final String TAG = "GameActivity";
 
     private WordRepository repo;
     private StatsStore stats;
@@ -79,7 +76,6 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     private void endGame(boolean won) {
         timer.stop();
         if (won) stats.recordWin(); else stats.recordLoss();
-        Log.d(TAG, (won ? "Thắng" : timeUp ? "Hết giờ" : "Thua") + ", đáp án: " + game.getAnswer());
         ResultDialog.show(this, modeKey, won, timeUp, game.getAnswer(), this::startNewGame);
     }
 
@@ -96,7 +92,6 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         game.addLetter(letter);
         if (game.getCurrentInput().length() > before) {
             board.setLetter(game.getGuessCount(), before, letter);
-            Log.d(TAG, "Nhập: " + game.getCurrentInput());
         }
     }
 
@@ -107,7 +102,6 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         game.deleteLetter();
         if (game.getCurrentInput().length() < before) {
             board.setLetter(game.getGuessCount(), before - 1, ' ');
-            Log.d(TAG, "Xoá: " + game.getCurrentInput());
         }
     }
 
@@ -120,9 +114,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         }
 
         int row = game.getGuessCount();
-        String guess = game.getCurrentInput();
         board.showResult(row, game.submitGuess());
-        Log.d(TAG, "Lượt " + (row + 1) + ": " + guess + (game.isWon() ? " — đúng" : " — sai"));
 
         if (game.isOver()) endGame(game.isWon());
     }
