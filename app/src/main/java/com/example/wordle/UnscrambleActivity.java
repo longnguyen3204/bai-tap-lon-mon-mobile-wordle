@@ -5,6 +5,8 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -66,6 +68,13 @@ public class UnscrambleActivity extends AppCompatActivity {
         findViewById(R.id.btnDelete).setOnClickListener(v -> onDelete());
         findViewById(R.id.btnShuffle).setOnClickListener(v -> onShuffle());
         findViewById(R.id.btnSubmit).setOnClickListener(v -> onSubmit());
+        findViewById(R.id.btnExit).setOnClickListener(v -> confirmExit());
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                confirmExit();
+            }
+        });
 
         startNewGame();
     }
@@ -126,6 +135,20 @@ public class UnscrambleActivity extends AppCompatActivity {
         } else if (!correct) {
             Toast.makeText(this, R.string.wrong_answer, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /** Đang chơi dở thì hỏi lại trước khi thoát; ván bỏ dở không tính vào thống kê. */
+    private void confirmExit() {
+        if (finished()) {
+            finish();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.exit_title)
+                .setMessage(R.string.exit_message)
+                .setPositiveButton(R.string.exit, (d, w) -> finish())
+                .setNegativeButton(R.string.exit_stay, null)
+                .show();
     }
 
     private void onTimeUp() {

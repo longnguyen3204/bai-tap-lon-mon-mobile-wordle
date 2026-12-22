@@ -23,6 +23,10 @@
     <string name="check_answer">Kiểm tra</string>
     <string name="shuffle">Xáo trộn</string>
     <string name="tries_left">Còn %d lượt</string>
+    <string name="exit">Thoát</string>
+    <string name="exit_title">Thoát ván?</string>
+    <string name="exit_message">Ván đang chơi sẽ không được tính vào thống kê.</string>
+    <string name="exit_stay">Ở lại</string>
     <string name="wrong_answer">Chưa đúng, thử lại nhé</string>
 
 <!--    Hướng dẫn chơi-->

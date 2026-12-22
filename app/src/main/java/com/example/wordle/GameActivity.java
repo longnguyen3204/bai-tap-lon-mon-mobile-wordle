@@ -5,6 +5,8 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -51,6 +53,13 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         stats = new StatsStore(this, modeKey);
         timer = findViewById(R.id.timer);
         if (timed) timer.setVisibility(View.VISIBLE);
+        findViewById(R.id.btnExit).setOnClickListener(v -> confirmExit());
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                confirmExit();
+            }
+        });
 
         startNewGame();
     }
@@ -65,6 +74,20 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     /** Ván đã xong (thắng, hết lượt hoặc hết giờ) thì bỏ qua mọi phím bấm. */
     private boolean finished() {
         return game.isOver() || timeUp;
+    }
+
+    /** Đang chơi dở thì hỏi lại trước khi thoát; ván bỏ dở không tính vào thống kê. */
+    private void confirmExit() {
+        if (finished()) {
+            finish();
+            return;
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.exit_title)
+                .setMessage(R.string.exit_message)
+                .setPositiveButton(R.string.exit, (d, w) -> finish())
+                .setNegativeButton(R.string.exit_stay, null)
+                .show();
     }
 
     private void onTimeUp() {
