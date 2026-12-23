@@ -79,14 +79,6 @@ public class UnscrambleActivity extends AppCompatActivity {
         startNewGame();
     }
 
-    private void startNewGame() {
-        game = new UnscrambleGame(repo.randomUnscrambleAnswer(), random);
-        timeUp = false;
-        render();
-        if (timed) timer.start(Constants.UNSCRAMBLE_TIME_LIMIT, this::onTimeUp);
-    }
-
-    /** Vẽ lại khay, hàng trả lời và số lượt còn lại từ trạng thái của game. */
     private void render() {
         char[] tiles = game.getTiles();
         bank.setLetters(tiles);
@@ -103,17 +95,31 @@ public class UnscrambleActivity extends AppCompatActivity {
         tvTries.setText(getString(R.string.tries_left, Constants.UNSCRAMBLE_MAX_TRIES - game.getGuessCount()));
     }
 
-    /** Ván đã xong (thắng, hết lượt hoặc hết giờ) thì bỏ qua mọi thao tác. */
+    private void startNewGame() {
+        game = new UnscrambleGame(repo.randomUnscrambleAnswer(), random);
+        timeUp = false;
+        render();
+        if (timed) timer.start(Constants.UNSCRAMBLE_TIME_LIMIT, this::onTimeUp);
+    }
+
     private boolean finished() {
         return game.isOver() || timeUp;
     }
 
     private void onTileClick(int index) {
-        if (!finished() && game.placeTile(index)) render();
+        if (finished()) return;
+        boolean placed = game.placeTile(index);
+        if (placed) {
+            render();
+        }
     }
 
     private void onDelete() {
-        if (!finished() && game.removeLast() >= 0) render();
+        if (finished()) return;
+        int removed = game.removeLast();
+        if (removed >= 0) {
+            render();
+        }
     }
 
     private void onShuffle() {
@@ -137,7 +143,6 @@ public class UnscrambleActivity extends AppCompatActivity {
         }
     }
 
-    /** Đang chơi dở thì hỏi lại trước khi thoát; ván bỏ dở không tính vào thống kê. */
     private void confirmExit() {
         if (finished()) {
             finish();

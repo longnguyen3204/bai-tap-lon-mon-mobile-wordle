@@ -44,15 +44,17 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
             return insets;
         });
 
-        board = findViewById(R.id.board);
-        KeyboardView keyboard = findViewById(R.id.keyboard);
-        keyboard.setListener(this);
         repo = new WordRepository(this);
         timed = getIntent().getBooleanExtra(Constants.EXTRA_TIMED, false);
         modeKey = StatsStore.modeKey(Constants.MODE_WORDLE, timed);
         stats = new StatsStore(this, modeKey);
+
+        board = findViewById(R.id.board);
+        KeyboardView keyboard = findViewById(R.id.keyboard);
         timer = findViewById(R.id.timer);
         if (timed) timer.setVisibility(View.VISIBLE);
+
+        keyboard.setListener(this);
         findViewById(R.id.btnExit).setOnClickListener(v -> confirmExit());
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -71,12 +73,10 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
         if (timed) timer.start(Constants.WORDLE_TIME_LIMIT, this::onTimeUp);
     }
 
-    /** Ván đã xong (thắng, hết lượt hoặc hết giờ) thì bỏ qua mọi phím bấm. */
     private boolean finished() {
         return game.isOver() || timeUp;
     }
 
-    /** Đang chơi dở thì hỏi lại trước khi thoát; ván bỏ dở không tính vào thống kê. */
     private void confirmExit() {
         if (finished()) {
             finish();
@@ -143,8 +143,7 @@ public class GameActivity extends AppCompatActivity implements KeyboardView.List
     }
 
     /**
-     * Bàn phím máy tính / bàn phím thật cũng gõ được. Bắt ở dispatchKeyEvent (trước khi tới view đang
-     * focus) vì nếu không, phím Enter sẽ "bấm" nút bàn phím ảo đang focus thay vì nộp lượt.
+     * Bàn phím máy tính / bàn phím thật cũng gõ được. Bắt ở dispatchKeyEvent vì nếu không, phím Enter sẽ "bấm" nút bàn phím ảo đang focus thay vì nộp lượt.
      */
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
