@@ -1,5 +1,6 @@
 package com.example.wordle;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
@@ -20,14 +21,8 @@ import com.example.wordle.ui.LetterTilesView;
 import com.example.wordle.ui.ResultDialog;
 import com.example.wordle.ui.TimerView;
 
-import java.util.Arrays;
 import java.util.Random;
 
-/**
- * Màn hình Unscramble — nối LetterTilesView (khay + hàng trả lời) với UnscrambleGame (Người 1).
- * Luồng: chạm ô khay -> placeTile; Xoá -> removeLast; Xáo trộn -> shuffle; Kiểm tra -> submit.
- * Thắng/thua/hết giờ -> StatsStore + ResultDialog, giống GameActivity.
- */
 public class UnscrambleActivity extends AppCompatActivity {
 
     private final Random random = new Random();
@@ -62,13 +57,40 @@ public class UnscrambleActivity extends AppCompatActivity {
         bank = findViewById(R.id.bank);
         tvTries = findViewById(R.id.tvTries);
         timer = findViewById(R.id.timer);
-        if (timed) timer.setVisibility(View.VISIBLE);
+        if (timed) {
+            timer.setVisibility(View.VISIBLE);
+        }
 
-        bank.setListener(this::onTileClick);
-        findViewById(R.id.btnDelete).setOnClickListener(v -> onDelete());
-        findViewById(R.id.btnShuffle).setOnClickListener(v -> onShuffle());
-        findViewById(R.id.btnSubmit).setOnClickListener(v -> onSubmit());
-        findViewById(R.id.btnExit).setOnClickListener(v -> confirmExit());
+        bank.setListener(new LetterTilesView.Listener() {
+            @Override
+            public void onTileClick(int index) {
+                UnscrambleActivity.this.onTileClick(index);
+            }
+        });
+        findViewById(R.id.btnDelete).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onDelete();
+            }
+        });
+        findViewById(R.id.btnShuffle).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onShuffle();
+            }
+        });
+        findViewById(R.id.btnSubmit).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onSubmit();
+            }
+        });
+        findViewById(R.id.btnExit).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                confirmExit();
+            }
+        });
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
@@ -83,23 +105,38 @@ public class UnscrambleActivity extends AppCompatActivity {
         char[] tiles = game.getTiles();
         bank.setLetters(tiles);
         for (int i = 0; i < tiles.length; i++) {
-            bank.setTileEnabled(i, !game.isTileUsed(i));
+            boolean used = game.isTileUsed(i);
+            bank.setTileEnabled(i, !used);
         }
 
-        char[] row = new char[tiles.length];
-        Arrays.fill(row, ' ');
+        // Hàng trả lời: các ô đã chọn lấy chữ từ input, các ô còn lại để trống
         String input = game.getCurrentInput();
-        input.getChars(0, input.length(), row, 0);
+        char[] row = new char[tiles.length];
+        for (int i = 0; i < row.length; i++) {
+            if (i < input.length()) {
+                row[i] = input.charAt(i);
+            } else {
+                row[i] = ' ';
+            }
+        }
         slots.setLetters(row);
 
-        tvTries.setText(getString(R.string.tries_left, Constants.UNSCRAMBLE_MAX_TRIES - game.getGuessCount()));
+        int triesLeft = Constants.UNSCRAMBLE_MAX_TRIES - game.getGuessCount();
+        tvTries.setText(getString(R.string.tries_left, triesLeft));
     }
 
     private void startNewGame() {
         game = new UnscrambleGame(repo.randomUnscrambleAnswer(), random);
         timeUp = false;
         render();
-        if (timed) timer.start(Constants.UNSCRAMBLE_TIME_LIMIT, this::onTimeUp);
+        if (timed) {
+            timer.start(Constants.UNSCRAMBLE_TIME_LIMIT, new TimerView.Listener() {
+                @Override
+                public void onTimeUp() {
+                    UnscrambleActivity.this.onTimeUp();
+                }
+            });
+        }
     }
 
     private boolean finished() {
@@ -107,7 +144,9 @@ public class UnscrambleActivity extends AppCompatActivity {
     }
 
     private void onTileClick(int index) {
-        if (finished()) return;
+        if (finished()) {
+            return;
+        }
         boolean placed = game.placeTile(index);
         if (placed) {
             render();
@@ -115,7 +154,9 @@ public class UnscrambleActivity extends AppCompatActivity {
     }
 
     private void onDelete() {
-        if (finished()) return;
+        if (finished()) {
+            return;
+        }
         int removed = game.removeLast();
         if (removed >= 0) {
             render();
@@ -123,13 +164,17 @@ public class UnscrambleActivity extends AppCompatActivity {
     }
 
     private void onShuffle() {
-        if (finished()) return;
+        if (finished()) {
+            return;
+        }
         game.shuffle();
         render();
     }
 
     private void onSubmit() {
-        if (finished()) return;
+        if (finished()) {
+            return;
+        }
         if (!game.isInputComplete()) {
             Toast.makeText(this, R.string.not_enough_letters, Toast.LENGTH_SHORT).show();
             return;
@@ -151,21 +196,37 @@ public class UnscrambleActivity extends AppCompatActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.exit_title)
                 .setMessage(R.string.exit_message)
-                .setPositiveButton(R.string.exit, (d, w) -> finish())
+                .setPositiveButton(R.string.exit, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        finish();
+                    }
+                })
                 .setNegativeButton(R.string.exit_stay, null)
                 .show();
     }
 
     private void onTimeUp() {
-        if (game.isOver()) return;
+        if (game.isOver()) {
+            return;
+        }
         timeUp = true;
         endGame(false);
     }
 
     private void endGame(boolean won) {
         timer.stop();
-        if (won) stats.recordWin(); else stats.recordLoss();
-        ResultDialog.show(this, modeKey, won, timeUp, game.getAnswer(), this::startNewGame);
+        if (won) {
+            stats.recordWin();
+        } else {
+            stats.recordLoss();
+        }
+        ResultDialog.show(this, modeKey, won, timeUp, game.getAnswer(), new Runnable() {
+            @Override
+            public void run() {
+                startNewGame();
+            }
+        });
     }
 
     @Override
